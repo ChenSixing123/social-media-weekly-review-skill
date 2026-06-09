@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{REPORT_TITLE}}</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9dee8;
+      --panel: #ffffff;
+      --bg: #f5f7fb;
+      --blue: #2563eb;
+      --green: #16803c;
+      --red: #c2412d;
+      --amber: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
+    h2 { margin: 26px 0 12px; font-size: 18px; }
+    .meta { color: var(--muted); }
+    .summary {
+      border-left: 4px solid var(--blue);
+      background: var(--panel);
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .label { color: var(--muted); font-size: 12px; }
+    .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .good { color: var(--green); }
+    .bad { color: var(--red); }
+    .warn { color: var(--amber); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #eef2f7; }
+    .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 760px) { main { padding: 16px; } .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{REPORT_TITLE}}</h1>
+      <div class="meta">{{BRAND}}｜{{PERIOD}}｜{{PLATFORM}}</div>
+    </header>
+
+    <section class="summary">
+      <strong>本周判断：</strong>{{EXECUTIVE_SUMMARY}}
+    </section>
+
+    <section class="grid kpis">
+      <div class="card"><div class="label">GMV</div><div class="value">{{GMV}}</div></div>
+      <div class="card"><div class="label">核销金额</div><div class="value">{{REDEMPTION}}</div></div>
+      <div class="card"><div class="label">播放量</div><div class="value">{{PLAYS}}</div></div>
+      <div class="card"><div class="label">去重达人</div><div class="value">{{CREATORS}}</div></div>
+      <div class="card"><div class="label">核销率</div><div class="value">{{REDEMPTION_RATE}}</div></div>
+      <div class="card"><div class="label">退款率</div><div class="value">{{REFUND_RATE}}</div></div>
+    </section>
+
+    <h2>目标达成</h2>
+    {{GOAL_TABLE}}
+
+    <h2>投放漏斗</h2>
+    {{FUNNEL_TABLE}}
+
+    <section class="grid two">
+      <div>
+        <h2>达人分层</h2>
+        {{CREATOR_TABLE}}
+      </div>
+      <div>
+        <h2>风险异常</h2>
+        {{RISK_TABLE}}
+      </div>
+    </section>
+
+    <h2>核心洞察</h2>
+    {{INSIGHTS}}
+
+    <h2>下周行动清单</h2>
+    {{ACTION_TABLE}}
+  </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "社媒投放周报复盘"
+  short_description: "从抖音/小红书投放数据生成业务洞察、数据看板和周报。"
+  default_prompt: "请使用社媒投放复盘 Skill，分析这份社媒投放数据，生成数据看板、内部复盘和下周行动清单。"
